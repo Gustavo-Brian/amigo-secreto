@@ -13,3 +13,5 @@ Neste projeto, foi desenvolvido um sistema que realiza o sorteio de um nome a pa
 
 <h3>Como executar:</h3>
 Para executar o projeto, deve-se cloná-lo em um diretório de sua preferência e clicar duas vezes sobre o arquivo index.html.
+
+Ou apenas acessar: https://gustavo-brian.github.io/amigo-secreto/
