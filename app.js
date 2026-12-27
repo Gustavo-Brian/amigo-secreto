@@ -1,59 +1,73 @@
-//Declaração dos recursos utilizados.
-const inputNomeInserido = document.getElementById('amigo');
-const ulListaAmigos = document.getElementById('listaAmigos');
-const ulResultado = document.getElementById('resultado');
-let nomes = [];
+"use strict";
 
-//Função para adicionar um nome a lista nomes.
-function adicionarAmigo() {
-    if(ulResultado.innerHTML !== '') {
-        ulResultado.innerHTML = '';
+function adicionar(nomes, entrada) {
+    const nome = entrada.normalize("NFC").trim().replace(/\s+/gu, " ");
+    if (!nome || nome.length > 60 || !/\p{L}/u.test(nome) || /[\p{Cc}\p{Cf}<>]/u.test(nome)) {
+        return "Digite um nome com letras e até 60 caracteres, sem sinais de maior ou menor.";
     }
-
-    if(inputNomeInserido.value === '') {
-        alert('Insira algo');
-    }else if(nomes.includes(inputNomeInserido.value)) {
-        alert('Nome já inserido');
-    }else {
-        nomes.push(inputNomeInserido.value);
+    if (nomes.some(item => item.toLocaleLowerCase("pt-BR") === nome.toLocaleLowerCase("pt-BR"))) {
+        return "Esse nome já está na lista. Use um sobrenome para diferenciar.";
     }
-
-    atualizarLista();
-
-    inputNomeInserido.value = '';
+    nomes.push(nome);
+    return "";
 }
 
-//Função para atualizar a <ul> com elementos <li>, cada um representando um item do array 'nomes'.
-function atualizarLista() {
-    ulListaAmigos.innerHTML = '';
-
-    for(let i = 0; i < nomes.length; i++) {
-        const li = document.createElement('li');
-
-        li.innerHTML = nomes[i];
-
-        ulListaAmigos.appendChild(li);
-    }
+function sortear(nomes, aleatorio = Math.random) {
+    if (nomes.length === 0) return null;
+    const indice = Math.floor(aleatorio() * nomes.length);
+    return nomes.splice(indice, 1)[0];
 }
 
-//Função para sortear um nome do array nomes.
-function sortearAmigo() {
-    ulResultado.innerHTML = '';
+function iniciar() {
+    const nomes = [];
+    const campo = document.querySelector("#amigo");
+    const lista = document.querySelector("#listaAmigos");
+    const botao = document.querySelector("#sortear");
+    const resultado = document.querySelector("#resultado");
+    const erro = document.querySelector("#erro");
 
-    const indiceAleatorio = Math.floor((Math.random() * nomes.length));
-    const nomeSorteado = nomes[indiceAleatorio];
-
-    if(nomes.length === 0) {
-       alert('Lista vazia');
-    }else {
-        const li = document.createElement('li');
-
-        li.innerHTML = `Nome sorteado: ${nomeSorteado}`;
-
-        ulResultado.appendChild(li);
-
-        nomes.splice(indiceAleatorio, 1);
-
-        atualizarLista();
+    function atualizar() {
+        lista.replaceChildren(...nomes.map(nome => {
+            const item = document.createElement("li");
+            item.textContent = nome;
+            return item;
+        }));
+        document.querySelector("#total").textContent = String(nomes.length);
+        document.querySelector("#vazia").hidden = nomes.length > 0;
+        botao.disabled = nomes.length === 0;
     }
+
+    function limparErro() {
+        erro.textContent = "";
+        campo.removeAttribute("aria-invalid");
+    }
+
+    campo.addEventListener("input", limparErro);
+    document.querySelector("form").addEventListener("submit", evento => {
+        evento.preventDefault();
+        const mensagem = adicionar(nomes, campo.value);
+        if (mensagem) {
+            campo.setAttribute("aria-invalid", "true");
+            erro.textContent = mensagem;
+            campo.select();
+            return;
+        }
+        limparErro();
+        campo.value = "";
+        atualizar();
+        resultado.textContent = nomes.at(-1) + " entrou na lista.";
+        campo.focus();
+    });
+
+    botao.addEventListener("click", () => {
+        const escolhido = sortear(nomes);
+        if (escolhido === null) return;
+        limparErro();
+        atualizar();
+        resultado.textContent = "Nome sorteado: " + escolhido;
+        if (botao.disabled) campo.focus();
+    });
 }
+
+if (typeof document !== "undefined") iniciar();
+if (typeof module !== "undefined") module.exports = { adicionar, sortear };
