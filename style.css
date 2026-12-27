@@ -20,6 +20,7 @@ body {
 }
 
 main {
+    container-type: inline-size;
     width: min(100%, 38rem);
     min-width: 0;
     background: var(--paper);
@@ -56,7 +57,7 @@ header img { width: 38%; height: auto; }
 }
 
 h1 {
-    font: bold clamp(2.15rem, 10vw, 4.6rem)/.92 Georgia, serif;
+    font: bold clamp(1.6rem, 11cqi, 4.6rem)/.92 Georgia, serif;
     letter-spacing: -.045em;
 }
 
@@ -141,7 +142,9 @@ li {
 .hint, #vazia { color: #535362; }
 .hint { margin-top: 1rem; font-size: .9rem; text-align: center; }
 
-@media (max-width: 26rem) {
+@container (max-width: 24rem) {
+    header { padding-inline: 1rem; }
+    .content { padding: 1.1rem; }
     .row { flex-direction: column; align-items: stretch; }
     .eyebrow { letter-spacing: .04em; font-size: .69rem; }
 }
