@@ -1,162 +1,150 @@
 :root {
-    --color-primary: #4B69FD;
-    --color-secondary: #FFF9EB;
-    --color-tertiary: #C4C4C4;
-    --color-button: #fe652b;
-    --color-button-hover: #e55720;
-    --color-text: #444444;
-    --color-white: #FFFFFF;
+    --ink: #20203d;
+    --paper: #fffdf6;
+    --blue: #3946b6;
+    --gold: #ffdb6d;
+    --line: 2px solid var(--ink);
+    font-family: system-ui, sans-serif;
+    color: var(--ink);
 }
 
-/* Estilos gerais */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-    height: 100vh;
-    background-color: var(--color-primary);
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: clamp(1rem, 4vw, 3rem);
+    background: radial-gradient(#ded4bc 1px, transparent 1.5px) 0 0 / 20px 20px #f7f0dc;
+}
+
+main {
+    container-type: inline-size;
+    width: min(100%, 38rem);
+    min-width: 0;
+    background: var(--paper);
+    border: var(--line);
+    border-radius: 1.75rem;
+    box-shadow: 6px 7px var(--ink);
+    overflow-wrap: anywhere;
+}
+
+header, .row, button, h2, ul {
     display: flex;
-    justify-content: center;
     align-items: center;
+    gap: .75rem;
 }
 
-.main-content {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
+header {
+    justify-content: space-between;
+    padding: 1.5rem clamp(1rem, 6vw, 2.5rem);
+    background: var(--blue);
+    color: white;
+    border-radius: 1.55rem 1.55rem 0 0;
+    border-bottom: var(--line);
 }
 
-/* Banner */
-.header-banner {
-    flex: 40%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 0 0;
-}
+h1, h2, p, ul { margin: 0; }
+header img { width: 38%; height: auto; }
 
-/* Seção de entrada */
-.input-section {
-    flex: 60%;
-    background-color: var(--color-secondary);
-    border: 1px solid #000;
-    border-radius: 64px 64px 0 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 20px;
-    width: 100%;
-}
-
-/* Títulos */
-.main-title {
-    font-size: 48px;
-    font-family: "Merriweather", serif;
-    font-weight: 900;
-    font-style: italic;
-    color: var(--color-white);
-}
-
-.section-title {
-    font-family: "Inter", serif;
-    font-size: 36px;
+.eyebrow {
     font-weight: 700;
-    color: var(--color-primary);
-    margin: 10px 0;
-    text-align: center;
+    font-size: .75rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .65rem;
 }
 
-/* Contêineres de entrada e botão */
-.input-wrapper {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    max-width: 600px;
-    margin-top: 20px;
+h1 {
+    font: bold clamp(1.6rem, 11cqi, 4.6rem)/.92 Georgia, serif;
+    letter-spacing: -.045em;
 }
 
-.input-name {
-    width: 100%;
-    padding: 10px;
-    border: 2px solid #000;
-    border-radius: 25px 0 0 25px;
-    font-size: 16px;
+em { display: block; color: var(--gold); }
+
+.content { padding: clamp(1.1rem, 5vw, 2.5rem); }
+label, h2 { font-size: 1.05rem; font-weight: 700; }
+.row { margin-top: .6rem; }
+
+input, button {
+    font: inherit;
+    border: var(--line);
+    border-radius: .8rem;
+    min-height: 3.25rem;
+    padding: .75rem 1rem;
 }
 
-.button-container {
-    width: 300px;
-    justify-content: center;
-}
+input { width: 100%; min-width: 0; color: inherit; }
+input::placeholder { color: #626276; }
+input[aria-invalid="true"] { border-color: #a52c29; }
 
-/* Estilos de entrada de texto */
-.input-title {
-    flex: 1;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 2px solid #333;
-    border-right: none;
-    border-radius: 25px 0 0 25px;
-    font-family: "Merriweather", serif;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
-}
-
-/* Estilos de botão */
 button {
-    padding: 15px 30px;
-    font-family: "Inter", sans-serif;
-    font-size: 16px;
-    border: 2px solid #000;
-    border-radius: 25px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    flex-shrink: 0;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+    background: var(--blue);
+    box-shadow: 2px 3px var(--ink);
     cursor: pointer;
 }
 
-.button-add {
-    background-color: var(--color-tertiary);
-    color: var(--color-text);
-    border-radius: 0 25px 25px 0;
+button:hover:enabled { filter: brightness(.92); }
+button:active:enabled { box-shadow: none; transform: translate(2px, 2px); }
+:focus-visible { outline: 3px solid #b43616; outline-offset: 4px; }
+
+#erro { color: #962827; }
+#erro:not(:empty), #resultado:not(:empty) { margin-top: .9rem; }
+
+section { margin: 1.7rem 0; }
+#total {
+    font-size: .875rem;
+    padding: .15em .65em;
+    color: #2d378d;
+    background: #e5e8ff;
+    border-radius: 1rem;
 }
 
-.button-add:hover {
-    background-color: #a1a1a1;
+ul { flex-wrap: wrap; padding: 0; list-style: none; gap: .5rem; }
+ul:not(:empty), #vazia { margin-top: .75rem; }
+li {
+    max-width: 100%;
+    background: #eeefff;
+    border: 1px solid #bcbde6;
+    padding: .4rem .8rem;
+    border-radius: .75rem;
 }
 
-/* Listas */
-ul {
-    list-style-type: none;
-    color: var(--color-text);
-    font-family: "Inter", sans-serif;
-    font-size: 18px;
-    margin: 20px 0;
-}
-
-.result-list {
-    margin-top: 15px;
-    color: #05DF05;
-    font-size: 22px;
-    font-weight: bold;
-    text-align: center;
-}
-
-/* Botão de sortear título */
-.button-draw {
-    display: flex;
-    align-items: center;
+#sortear {
     width: 100%;
-    padding: 10px 40px;
-    color: var(--color-white);
-    background-color: var(--color-button);
-    font-size: 16px;
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 1.125rem;
 }
 
-.button-draw img {
-    margin-right: 40px;
+#sortear:disabled {
+    background: #ede9dc;
+    border-color: #787364;
+    color: #615e56;
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
-.button-draw:hover {
-    background-color: var(--color-button-hover);
+#resultado:not(:empty) {
+    text-align: center;
+    font-weight: 700;
+    color: #184d39;
+    background: #dcf5df;
+    padding: .9rem;
+    border-radius: .75rem;
+}
+
+.hint, #vazia { color: #535362; }
+.hint { margin-top: 1rem; font-size: .9rem; text-align: center; }
+
+@container (max-width: 24rem) {
+    header { padding-inline: 1rem; }
+    .content { padding: 1.1rem; }
+    .row { flex-direction: column; align-items: stretch; }
+    .eyebrow { letter-spacing: .04em; font-size: .69rem; }
 }
