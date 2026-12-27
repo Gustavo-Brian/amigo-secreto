@@ -1,11 +1,10 @@
 # Amigo Secreto · Name draw
 
-Add friends to a list and draw one name at a time in Brazilian Portuguese.
-Each draw removes the selected name. Gustavo Brian implemented this
-programming exercise for **Oracle Next Education (ONE), by Oracle and Alura**.
-The [original challenge](https://github.com/Oracle-Next-Education/challenge-amigo-secreto_pt)
-provided the starting point. This revision uses its own SVG artwork,
-system fonts and native browser controls.
+Add friends to a list and draw one name at a time in Brazilian Portuguese. Each draw removes the selected name.
+
+## Project Background
+
+Gustavo Brian built this exercise for Oracle Next Education (ONE), a program by Oracle and Alura, using the [original challenge materials](https://github.com/Oracle-Next-Education/challenge-amigo-secreto_pt). The December 2026 portfolio revision kept the draw without replacement, improved keyboard navigation and name validation, and added tests for duplicate entries and successive draws. The current interface uses new SVG artwork and system fonts.
 
 ## Try it
 
