@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Amigo Secreto · Sorteio de nomes</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <p class="eyebrow">Sorteio de nomes</p>
+                <h1>Amigo <em>Secreto</em></h1>
+            </div>
+            <img src="assets/presente.svg" width="200" height="168" alt="">
+        </header>
+        <div class="content">
+            <form novalidate>
+                <label for="amigo">Nome do participante</label>
+                <div class="row">
+                    <input id="amigo" name="amigo" required maxlength="60" autocomplete="off"
+                           placeholder="Ex.: Ana Silva" aria-describedby="erro">
+                    <button type="submit">Adicionar</button>
+                </div>
+                <p id="erro" role="alert"></p>
+            </form>
+            <section aria-labelledby="titulo-lista">
+                <h2 id="titulo-lista">Na lista <span id="total">0</span></h2>
+                <p id="vazia">Adicione um nome para começar.</p>
+                <ul id="listaAmigos" aria-label="Participantes" role="list"></ul>
+            </section>
+            <button id="sortear" type="button" disabled>
+                <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h2c6 0 8 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-3m4-6c2-2 3-3 5-3h2m-3-3 3 3-3 3"/>
+                </svg>
+                Sortear amigo
+            </button>
+            <p id="resultado" role="status" aria-atomic="true"></p>
+            <p class="hint">Cada sorteio retira um nome da lista.</p>
+            <noscript>Ative o JavaScript para fazer o sorteio.</noscript>
+        </div>
+    </main>
+</body>
+</html>
